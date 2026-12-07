@@ -3,10 +3,10 @@
 ## Team
 | Name        | Roll Number        | GitHub                        |
 | ----------- | ------------------ | ----------------------------- |
-| [Abdul Rehman] | [24014119-008] | [https://github.com/Abdulrehman-008] |
-| [Sher Bano] | [24014119-035] | [https://github.com/Bano123-hub] |
-| [Areeba Mushtaq] | [24014119-074] | [https://github.com/24014119-074] |
-| [Memoona Dar ] | [24014119-162] | [https://github.com/memoonadar2005-dev] |
+| Abdul Rehman       | 24014119-008 | https://github.com/Abdulrehman-008    |
+| Sher Bano          | 24014119-035 | https://github.com/Bano123-hub        |
+| Areeba Mushtaq     | 24014119-074 | https://github.com/24014119-074       |
+| Memoona Zaheer Dar | 24014119-162 | https://github.com/memoonadar2005-dev |
 
 
 ## Idea
@@ -54,3 +54,47 @@ flowchart TD
     O --> P
     P --> C
     J --> C
+
+```
+
+## Tools and Libraries
+
+| Need              | What we will use                                                          |
+| ----------------- | ------------------------------------------------------------------------- |
+| Database storage  | `sqlite3` (Python built-in) with a sample SQLite dataset (`sales.db`)     |
+| Data processing   | `pandas`                                                                  |
+| Decision making   | OpenRouter / LLM API (`openai` SDK + `python-dotenv`) with SQL guardrails |
+| Output and charts | Terminal table (`tabulate`) and `matplotlib` (saves PNG charts locally)   |
+
+**How to run it:**
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # add your OPENROUTER_API_KEY in .env
+python main.py         # starts interactive terminal prompt with sample database
+```
+
+## Constraints Check
+
+- [x] Runs from a Python script on a local computer
+- [x] Does not use n8n, Zapier, GitHub Actions or a hosting service
+- [x] Setup steps will be in the README and `requirements.txt` is included
+- [x] No API keys are committed (`.env` is in `.gitignore`, `.env.example` is included)
+- [x] Can be shown working in about five minutes
+
+## Plan
+
+| Milestone | Goal                                                                   | Owner        |
+| --------- | ---------------------------------------------------------------------- | ------------ |
+| 1         | Create sample SQLite database (`sales.db`) and schema inspection tool  | Abdul Rehman |
+| 2         | Build Text-to-SQL prompt builder and LLM query generator               | Sher Bano    |
+| 3         | Add read-only SQL validator (`SELECT`-only guardrails) and query runner | Areeba       |
+| 4         | Build plain-English summary, chart output, CLI menu, and final testing | Memoona      |
+
+## Risks
+
+| What could go wrong                         | What we will do about it                                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| LLM generates invalid or unsafe SQL         | Enforce a read-only validator (allow `SELECT` only, block `DROP`/`DELETE`/`UPDATE`) and retry up to 3 times |
+| API rate limit or internet drop during demo | Cache sample query results and include a keyword-based fallback for core demo questions                  |
+| Running out of time before 24 December      | Cut chart generation first; CLI schema inspection, safe SQL execution, and summary already work          |
