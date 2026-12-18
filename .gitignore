@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+sales.db
+outputs/
+query_log.jsonl
+.venv/
